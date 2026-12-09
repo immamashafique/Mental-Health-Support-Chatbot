@@ -1,82 +1,108 @@
-# Mental Health Support Chatbot
 
-An AI-powered Mental Health Support Chatbot built using Python, Streamlit, Hugging Face Transformers, LangChain, and FAISS.
+# Mental Health Support Chatbot 💙
+
+An AI-powered Mental Health Support Chatbot built using Python, Streamlit, LangChain, Hugging Face, FAISS, and Retrieval-Augmented Generation (RAG).
+
+## Project Overview
+
+This project is designed to provide educational mental health support through an interactive AI chatbot.
+
+It uses Retrieval-Augmented Generation (RAG) to retrieve relevant information from PDF documents and generate context-aware responses using a Hugging Face language model.
+
+The application combines semantic search, vector embeddings, and conversational memory to improve the relevance of chatbot responses.
 
 ## Features
 
-- AI-powered conversational support
-- PDF-based question answering using RAG
-- Document processing and text splitting
-- Semantic search using FAISS
+- AI-powered conversational chatbot
+- Retrieval-Augmented Generation (RAG)
+- PDF document loading and processing
+- Text chunking and preprocessing
+- Semantic embeddings using Hugging Face
+- Vector similarity search using FAISS
+- Retrieval of top 3 relevant document chunks
 - Conversation memory
-- LoRA/PEFT fine-tuning implementation
-- Interactive web interface using Streamlit
+- Interactive Streamlit interface
 
-## Technologies Used
+## Tech Stack
 
 - Python
 - Streamlit
-- PyTorch
-- Hugging Face Transformers
 - LangChain
+- Hugging Face Transformers
+- Hugging Face Embeddings
 - FAISS
 - Sentence Transformers
-- PEFT (LoRA)
 - PyPDF
+
+## Models Used
+
+### Language Model
+thrishala/mental_health_chatbot
+
+### Embedding Model
+sentence-transformers/msmarco-distilbert-base-v4
+
+## RAG Architecture
+
+The application follows these steps:
+
+1. Load the PDF knowledge base using PyPDFLoader.
+2. Split the document into smaller chunks using RecursiveCharacterTextSplitter.
+3. Generate vector embeddings using Hugging Face.
+4. Store embeddings in the FAISS vector store.
+5. Perform similarity search when a user submits a query.
+6. Retrieve the top 3 relevant document chunks.
+7. Pass retrieved context and conversation history to the language model.
+8. Generate a response based on the retrieved information.
 
 ## Project Structure
 
-```text
-mental-health-support-chatbot/
-├── main.py
+Mental-Health-Support-Chatbot/
+│
+├── app.py
 ├── requirements.txt
 ├── README.md
-├── mental_health_data.jsonl
-└── mental_health.pdf
-```
-
-*Note: Include the dataset and PDF only if they are available and safe to share.*
+├── .gitignore
+│
+└── data/
+    └── mental_health.pdf
 
 ## Installation
 
-### 1. Clone the Repository
+### 1. Clone the repository
 
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
+git clone https://github.com/YOUR_USERNAME/Mental-Health-Support-Chatbot.git
 
-### 2. Open the Project Folder
+### 2. Navigate to the project folder
 
-```bash
-cd mental-health-support-chatbot
-```
+cd Mental-Health-Support-Chatbot
 
-### 3. Install Dependencies
+### 3. Create a virtual environment
 
-```bash
+python -m venv venv
+
+### 4. Activate the environment
+
+Windows:
+
+venv\Scripts\activate
+
+### 5. Install dependencies
+
 pip install -r requirements.txt
-```
 
-### 4. Run the Chatbot
+### 6. Add the PDF document
 
-```bash
-python -m streamlit run main.py
-```
+Place your mental_health.pdf file inside the data folder.
 
-Streamlit will provide a local URL to open the chatbot in your browser.
+### 7. Run the application
 
-## Fine-Tuning
+streamlit run app.py
 
-This project includes a LoRA-based fine-tuning implementation using Hugging Face Transformers and PEFT.
+## Application
 
-To start training, set `TRAIN_MODEL = True` in `main.py` and provide a compatible dataset in JSONL format.
-
-After successful training, the saved adapter can be loaded into the chatbot. Training depends on model compatibility, dataset quality, and available hardware.
+The chatbot provides an interactive interface where users can ask mental health-related questions and receive AI-generated educational responses.
 
 ## Disclaimer
 
-This chatbot is intended for educational and informational purposes only. It does not replace professional mental health care, diagnosis, or treatment.
-
-## Author
-
-Immama Shafique
+This application is intended for educational and informational purposes only. It does not provide medical diagnoses, treatment, or professional mental health advice. It is not a substitute for consulting qualified healthcare professionals.
