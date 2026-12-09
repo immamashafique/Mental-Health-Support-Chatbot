@@ -1,5 +1,5 @@
 
-# Mental Health Support Chatbot 💙
+# Mental Health Support Chatbot 
 
 An AI-powered Mental Health Support Chatbot built using Python, Streamlit, LangChain, Hugging Face, FAISS, and Retrieval-Augmented Generation (RAG).
 
