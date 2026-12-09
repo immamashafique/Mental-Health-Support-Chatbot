@@ -55,23 +55,12 @@ The application follows these steps:
 7. Pass retrieved context and conversation history to the language model.
 8. Generate a response based on the retrieved information.
 
-## Project Structure
-
-Mental-Health-Support-Chatbot/
-│
-├── app.py
-├── requirements.txt
-├── README.md
-├── .gitignore
-│
-└── data/
-    └── mental_health.pdf
 
 ## Installation
 
 ### 1. Clone the repository
 
-git clone https://github.com/YOUR_USERNAME/Mental-Health-Support-Chatbot.git
+git clone https://github.com/immamashafique/Mental-Health-Support-Chatbot.git
 
 ### 2. Navigate to the project folder
 
